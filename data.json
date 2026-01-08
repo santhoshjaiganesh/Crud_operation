@@ -1,0 +1,67 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "JSON-Server",
+      "author": "Amit"
+    },
+    {
+      "id": "2",
+      "title": "Node.js",
+      "author": "Mohit"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "body": "Great post!",
+      "postId": 1
+    },
+    {
+      "id": "2",
+      "body": "Informative!",
+      "postId": 2
+    }
+  ],
+  "profile": {
+    "name": "Amit Kumar"
+  },
+  "users": [
+    {
+      "id": "14",
+      "name": "Ananya Gupta",
+      "email": "ananya@gmail.com",
+      "mobile": "9667788990",
+      "role": "user",
+      "dob": "2001-03-08",
+      "lastCheckIn": "2026-01-07T11:30:00"
+    },
+    {
+      "id": "15",
+      "name": "Rohit Mehta",
+      "email": "rohit@gmail.com",
+      "mobile": "9332211445",
+      "role": "user",
+      "dob": "1997-11-16",
+      "lastCheckIn": "2026-01-02T15:00:00"
+    },
+    {
+      "id": "17",
+      "name": "Manoj Kumar",
+      "email": "manoj@gmail.com",
+      "mobile": "9887766554",
+      "role": "user",
+      "dob": "1995-06-30",
+      "lastCheckIn": "2026-01-03T09:15:00"
+    },
+    {
+      "id": "18",
+      "name": "Aishwarya Menon",
+      "email": "aishwarya@gmail.com",
+      "mobile": "9009988776",
+      "role": "user",
+      "dob": "2000-09-19",
+      "lastCheckIn": "2026-01-05T20:40:00"
+    }
+  ]
+}
