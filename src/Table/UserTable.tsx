@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axiosInstance from "../Api/axiosInstance";
 import { Button } from "@/components/ui/button";
 import { FaRegEdit } from "react-icons/fa";
@@ -15,6 +15,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 interface User {
   id: number;
   name: string;
@@ -30,7 +38,8 @@ const UserTable: React.FC = () => {
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [number, setNumber] = useState<string>();
-  const [role, setrole] = useState<string>("");
+  const [role, setRole] = useState<string>("");
+  const [dob, setDob] = useState<string>("");
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -40,7 +49,6 @@ const UserTable: React.FC = () => {
         console.error("Error fetching data:", error);
       }
     };
-
     fetchData();
   }, []);
 
@@ -60,7 +68,7 @@ const UserTable: React.FC = () => {
       email,
       mobile: number,
       role,
-      dob: "1990-01-01",
+      dob,
       lastCheckIn: new Date().toISOString().split("T")[0],
     };
 
@@ -138,7 +146,19 @@ const UserTable: React.FC = () => {
                     name="role"
                     placeholder="Admin / User"
                     value={role}
-                    onChange={(e) => setrole(e.target.value)}
+                    onChange={(e) => setRole(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="role">Date Of Birth</Label>
+                  <Input
+                    type="date"
+                    id="role"
+                    name="role"
+                    placeholder="DD/MM/YYYY"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
                     required
                   />
                 </div>
@@ -155,30 +175,32 @@ const UserTable: React.FC = () => {
         </Dialog>
       </div>
 
-      <table className="table-auto md:table-fixed border border-gray-300 w-full">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="border px-2 py-1">ID</th>
-            <th className="border px-2 py-1">Name</th>
-            <th className="border px-2 py-1">Email</th>
-            <th className="border px-2 py-1">Mobile</th>
-            <th className="border px-2 py-1">Role</th>
-            <th className="border px-2 py-1">DOB</th>
-            <th className="border px-2 py-1">Last Check-In</th>
-            <th className="border px-2 py-1">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
-            <tr key={user.id} className="hover:bg-gray-50">
-              <td className="border px-2 py-1">{user.id}</td>
-              <td className="border px-2 py-1">{user.name}</td>
-              <td className="border px-2 py-1">{user.email}</td>
-              <td className="border px-2 py-1">{user.mobile}</td>
-              <td className="border px-2 py-1">{user.role}</td>
-              <td className="border px-2 py-1">{user.dob}</td>
-              <td className="border px-2 py-1">{user.lastCheckIn}</td>
-              <td className="border px-2 py-1 flex gap-2 w-full items-center justify-center">
+      <Table className="table-auto md:table-fixed border border-gray-300 w-full">
+        <TableHeader className="bg-gray-100">
+          <TableRow>
+            <TableHead className="border px-2 py-1">ID</TableHead>
+            <TableHead className="border px-2 py-1">Name</TableHead>
+            <TableHead className="border px-2 py-1">Email</TableHead>
+            <TableHead className="border px-2 py-1">Mobile</TableHead>
+            <TableHead className="border px-2 py-1">Role</TableHead>
+            <TableHead className="border px-2 py-1">DOB</TableHead>
+            <TableHead className="border px-2 py-1">Last Check-In</TableHead>
+            <TableHead className="border px-2 py-1">Action</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {users.map((user, key) => (
+            <TableRow key={user.id} className="hover:bg-gray-50">
+              <TableCell className="border px-2 py-1">{key + 1}</TableCell>
+              <TableCell className="border px-2 py-1">{user.name}</TableCell>
+              <TableCell className="border px-2 py-1">{user.email}</TableCell>
+              <TableCell className="border px-2 py-1">{user.mobile}</TableCell>
+              <TableCell className="border px-2 py-1">{user.role}</TableCell>
+              <TableCell className="border px-2 py-1">{user.dob}</TableCell>
+              <TableCell className="border px-2 py-1">
+                {user.lastCheckIn}
+              </TableCell>
+              <TableCell className="border px-2 py-1 flex gap-2 w-full items-center justify-center">
                 <div className="mt-4">
                   <Button className="bg-blue-500">
                     <FaRegEdit className="text-center" />
@@ -192,11 +214,11 @@ const UserTable: React.FC = () => {
                     <MdDeleteOutline className="text-center font-bold text-2xl" />
                   </Button>
                 </div>
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 };

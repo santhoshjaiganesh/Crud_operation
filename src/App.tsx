@@ -1,10 +1,10 @@
 import "./App.css";
-import UserTable from "./Table/UserTable";
+import AppRouter from "./Router/AppRouter";
 
 function App() {
   return (
     <>
-      <UserTable />
+      <AppRouter />
     </>
   );
 }

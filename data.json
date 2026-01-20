@@ -28,40 +28,57 @@
   },
   "users": [
     {
-      "id": "14",
-      "name": "Ananya Gupta",
-      "email": "ananya@gmail.com",
-      "mobile": "9667788990",
-      "role": "user",
-      "dob": "2001-03-08",
-      "lastCheckIn": "2026-01-07T11:30:00"
+      "id": "818e",
+      "name": "santhosh",
+      "email": "sq1admin@secqureone.com",
+      "mobile": "09345987116",
+      "role": "admin",
+      "dob": "2002-08-28",
+      "lastCheckIn": "2026-01-08"
+    }
+  ],
+  "Credentials": [
+    {
+      "id": "5078",
+      "email": "www@gmail.com",
+      "password": "Udhaya@123",
+      "role": "admin"
     },
     {
-      "id": "15",
-      "name": "Rohit Mehta",
-      "email": "rohit@gmail.com",
-      "mobile": "9332211445",
-      "role": "user",
-      "dob": "1997-11-16",
-      "lastCheckIn": "2026-01-02T15:00:00"
+      "id": "d7e2",
+      "email": "www@gmail.com",
+      "password": "Udhaya@123",
+      "role": "admin"
     },
     {
-      "id": "17",
-      "name": "Manoj Kumar",
-      "email": "manoj@gmail.com",
-      "mobile": "9887766554",
-      "role": "user",
-      "dob": "1995-06-30",
-      "lastCheckIn": "2026-01-03T09:15:00"
+      "id": "92c1",
+      "email": "santhoshjai28@gmail.com",
+      "password": "Qwerty@1234",
+      "role": "admin"
     },
     {
-      "id": "18",
-      "name": "Aishwarya Menon",
-      "email": "aishwarya@gmail.com",
-      "mobile": "9009988776",
-      "role": "user",
-      "dob": "2000-09-19",
-      "lastCheckIn": "2026-01-05T20:40:00"
+      "id": "0b32",
+      "email": "udhaidon@gmail.com",
+      "password": "Udhaya@123",
+      "role": "admin"
+    },
+    {
+      "id": "5a6c",
+      "email": "sq1admin@secqureone.com",
+      "password": "Dev@sq1scani5",
+      "role": "admin"
+    },
+    {
+      "id": "b000",
+      "email": "admin@123",
+      "password": "12345",
+      "role": "admin"
+    },
+    {
+      "id": "0573",
+      "email": "admin@123",
+      "password": "Dev@sq1scani5",
+      "role": "admin"
     }
   ]
 }
